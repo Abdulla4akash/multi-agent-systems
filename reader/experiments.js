@@ -23,5 +23,25 @@ function scale(values, min = 0) {
   return Array.from({ length: Math.max(2, b - a + 1) }, (_, j) => +((a + j) * step).toFixed(4));
 }
 
+const choice = (label, ...options) => ({ ...slider(label, 0, options.length - 1, 1), options });
+const check = label => ({ type: "check", label });
+const unit = [0, 0.25, 0.5, 0.75, 1];
+const grid = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
+
 export const labs = {
+  1: {
+    title: "Delivery costs", model: "One packet per directed edge",
+    controls: [slider("Agents", 1, 9, 1), slider("Exchanges", 0, 5, 1), choice("Network", "Chain", "Star", "Complete")],
+    presets: [["Dispatch", 4, 2, 1], ["Broadcast", 4, 2, 2], ["Relay", 4, 2, 0]],
+    view(n, rounds, topology) {
+      const { calls, messages, tokens } = m.traffic(n, rounds, topology);
+      const series = ["Chain", "Star", "Complete"].map((label, i) =>
+        line(grid(9, j => [j + 1, m.traffic(j + 1, rounds, i).tokens / 1000]), ["guide", "alt", "main"][i], label));
+      return chart({ Calls: calls, Deliveries: messages, Tokens: tokens },
+        "One agent can spend the same " + tokens + " tokens in one call or fund " + Math.floor(tokens / 300) +
+        " short calls with " + tokens % 300 + " tokens left.",
+        panel("Agents", "Tokens (thousands)", [1, 3, 5, 7, 9], scale([m.traffic(9, rounds, 2).tokens / 1000]),
+          series, [dot(n, tokens / 1000, "ink")]));
+    }
+  },
 };

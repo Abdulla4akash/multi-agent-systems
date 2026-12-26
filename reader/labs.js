@@ -55,7 +55,7 @@ function mount(root, lab) {
       slider.value = values[index];
       const unit = Math.abs(values[index]) === 1 ? control.unit.replace(/^units/, "unit") : control.unit;
       const space = unit && unit !== "°" ? " " : "";
-      const value = String(values[index]).replace("-", "−") + space + unit;
+      const value = control.options?.[values[index]] ?? String(values[index]).replace("-", "−") + space + unit;
       display.value = value;
       slider.setAttribute("aria-valuetext", value);
     };

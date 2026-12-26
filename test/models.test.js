@@ -67,3 +67,9 @@ test("all reachable control settings give finite readouts and stay inside the pl
   }
   console.log("Lessons 01–18 ·", total, "control combinations");
 });
+
+test("01-agents-and-teams", () => {
+  assert.deepEqual(m.traffic(4, 2, 1), { calls: 12, messages: 12, tokens: 4800 });
+  for (const t of [0, 1, 2]) assert.equal(m.traffic(1, 4, t).messages, 0);
+  assert.equal(m.traffic(4, 2, 2).tokens, 6000);
+});
