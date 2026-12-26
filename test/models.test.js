@@ -138,3 +138,13 @@ test("10-combining-evidence", () => {
   close(m.posterior(0.3, [0.9, 0.9], [1, 0]), 0.3);
   close(m.posterior(0.8, [0.5], [0]), 0.8);
 });
+
+test("11-source-dependence-and-provenance", () => {
+  const r = m.relays(0.8, 0.9, 1);
+  close(r.exact, 65 / 82);
+  close(r.once, 0.74);
+  close(r.naive, 0.5476 / 0.6152);
+  close(m.relays(0.8, 1, 1).exact, 0.8);
+  close(m.relays(0.8, 1, 0).exact, 16 / 17);
+  close(m.relays(0.9, 0.5, 1).exact, 0.5);
+});
