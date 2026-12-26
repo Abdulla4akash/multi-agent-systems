@@ -189,3 +189,14 @@ test("16-multi-agent-reinforcement-learning", () => {
   close(m.coordinate(0.6, 0.6, 1).at(-1)[0], 0.6);
   assert.deepEqual(m.coordinate(0, 1, 2).at(-1), [0, 1]);
 });
+
+test("17-opinion-dynamics-and-simulated-populations", () => {
+  const r = m.opinions(0.1, 0, 4);
+  assert.equal(r.clusters, 2);
+  close(r.history[1][0], 0.16);
+  close(r.history[4][3], 0.75);
+  assert.equal(r.yes, 2);
+  assert.equal(m.opinions(0.1, 1, 4).yes, 3);
+  assert.equal(m.opinions(0, 1, 4).clusters, 5);
+  for (const x of m.opinions(0.7, 1, 1).history[1]) close(x, 0.42);
+});
