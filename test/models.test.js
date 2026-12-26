@@ -73,3 +73,9 @@ test("01-agents-and-teams", () => {
   for (const t of [0, 1, 2]) assert.equal(m.traffic(1, 4, t).messages, 0);
   assert.equal(m.traffic(4, 2, 2).tokens, 6000);
 });
+
+test("02-voting-and-independent-errors", () => {
+  close(m.majority(3, 0.7, 0.5), 0.742);
+  close(m.majority(51, 0.6, 1), 0.6);
+  close(m.majority(5, 0.6), 0.68256);
+});
