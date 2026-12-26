@@ -8,6 +8,7 @@
     "figures": "node scripts/figures.mjs",
     "sync": "node scripts/sync.mjs",
     "check:build": "node scripts/check-build.mjs",
+    "check:chrome": "node scripts/check-chrome.mjs",
     "verify": "node scripts/sync.mjs --check"
   }
 }

@@ -38,6 +38,12 @@ for (const [i, path] of routes.entries()) {
     assert.ok(anchors.has(match[1]), "Broken model destination " + match[1]);
   }
   for (const match of html.matchAll(/href="#(ref-\d+)"/g)) assert.ok(anchors.has(match[1]));
+  const urls = [...md.split("## References")[1].matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(m => m[1]);
+  const bibliography = html.split('<h2 id="references">')[1].split('<div class="cn-end"')[0];
+  assert.deepEqual([...bibliography.matchAll(/href="(https:\/\/[^"]+)"/g)].map(m => decode(m[1])),
+    urls, "Reference destinations differ on " + path);
+  assert.deepEqual([...html.matchAll(/href="#(ref-\d+)"/g)].map(m => m[1]),
+    [...md.matchAll(/\]\(#(ref-\d+)\)/g)].map(m => m[1]), "Rendered citations differ on " + path);
   const menu = html.match(/<details class="cn-course"[\s\S]*?<\/details>/)?.[0] || "";
   assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map(m => m[1]), routes);
   assert.ok(menu.includes(`href="${path}" aria-current="page"`));
@@ -48,6 +54,7 @@ for (const [i, path] of routes.entries()) {
   assert.equal(count, 5, "Recall answers in " + path);
   answers += count;
   const original = [...md.matchAll(/\$\$?([^$]+?)\$\$?/g)].map(m => m[1].trim());
+  assert.ok(original.length > 0, "No mathematics on " + path);
   const rendered = [...html.matchAll(/<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/g)]
     .map(m => decode(m[1]).trim());
   assert.deepEqual(rendered, original, "KaTeX source differs on " + path);
