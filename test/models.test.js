@@ -163,3 +163,12 @@ test("13-distributed-information-and-communication", () => {
   close(m.delivery(9, 0.8, 1, 0), 0.8);
   close(m.delivery(2, 0.3, 3, 0), m.delivery(2, 0.3, 3, 1));
 });
+
+test("14-value-of-information", () => {
+  const v = m.information(0.7, 0.85, 0.05);
+  close(v.perfect, 0.3);
+  close(v.sample, 0.15);
+  close(v.net, 0.1);
+  close(m.information(0.9, 0.8, 0).sample, 0);
+  close(m.information(0.4, 1, 0).sample, 0.4);
+});
