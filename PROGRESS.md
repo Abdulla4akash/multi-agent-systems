@@ -1,10 +1,26 @@
 # Multi-Agent Systems · Release record
 
-Local development only. The first topic without a slug in [course.json](course.json) is next. Read [AGENTS.md](AGENTS.md), the preceding note, [curriculum](CURRICULUM.md) and [style guide](STYLE_GUIDE.md). Finish the sequence in order, running figures, tests, chapter links, sync, verify, NotesX build and check:build for each. Commit each chapter in both repositories. Before publication run the complete checks in AGENTS including Chrome and route comparison. Release only the complete course using README. Verify live before marking published.
+**Complete locally on 26 December 2026. All 18 lessons await push and deployment from the Mac.** The tested course source is `3ef5d1f` and the matching NotesX commit is `d6ce2be`. The chapter log records the original lesson commits. The final source commit also includes citation and example refinements, two regenerated figures and the browser checks. No repository creation, push, deployment or live check took place on this server.
+
+## Next step on the Mac
+
+Transfer both local `main` histories, including this record. Check the remote branches for intervening changes. Create or connect the public course repository if needed and push both reviewed branches. Follow the [release instructions](README.md#production-and-publication) from a clean export of the tested NotesX commit using the existing Vercel project. Repeat local checks if the tested site changes.
+
+Wait for Ready. In Google Chrome verify the production alias, Self Learning, the course index, Lessons 04, 11 and 18, the scripts, figures and search. Run `npm run check:build -- --live` in the course checkout. Confirm both remote commits before recording publication here and pushing the updated log.
+
+## Local release checks
+
+- Regenerated all 18 SVGs. All 56 tests passed, including the analytic cases, first presets, reference matching and 68,777 combinations of controls. Each lesson has 1,205–1,323 words by the course counting rule.
+- The 141 bibliography entries use 124 distinct links. All 124 returned readable resources. The chapter log identifies substitutions where the relevant original text could not be checked.
+- Sync and verification agreed on 42 NotesX files. A clean install with browser downloads disabled, the NotesX production build, Pagefind and `check:build` passed. Each lesson had one H1 and working anchors. All 330 TeX annotations matched their sources, with real MathML and no KaTeX error elements. All 24 course assets matched.
+- The checkout with three lessons built 278 index routes. The completed site built 293. Only Lessons 04–18 were added. All 274 routes outside the course remained in place. Chrome opened a lesson from Computational Neuroscience, Reinforcement Learning and each of the nine MSc subjects.
+- Headless Google Chrome 158 passed the local reader checks at 320 and 1,440 pixels, including light and dark themes, both directions of navigation, menus, saved position, completion, keyboard operation of 59 inputs and 54 presets, and all 90 recall answers. A search for “martingale” found Lesson 04 and the index returned all 18 for “experiment”. A separate 320-pixel check with JavaScript disabled confirmed all 18 static figures, recall sections and page widths.
+- An incremental Astro build initially served stale chapter menus. The clean release build passed with the original dependencies. Existing site build warnings included a Gwendolen highlighting fallback and a KaTeX quotation mark warning. npm reported 38 dependency vulnerabilities in the unchanged NotesX lockfile (6 low, 10 moderate, 19 high and 3 critical). Dependency remediation remains separate.
+- Both repositories passed `git diff --check`. No private files, downloaded papers, browser captures or generated site output were added. The local previews were stopped.
 
 ## Decisions
 
-Use the existing shared chart and chapter components from the first lesson. Keep shared selectors and isolate saved state under notesx:mas. Register only the subject in NotesX. Keep future topics unlinked in the menu. Use original illustrative parameters and cite arXiv versions where those are the texts checked. The baseline NotesX commit is 2c5c305 with 274 index routes and four existing lecture PDFs. Leave those materials untouched.
+Use the existing shared chart and chapter components from the first lesson. Keep shared selectors and isolate saved state under notesx:mas. Register only the subject in NotesX. Keep the eighteen permalinks stable. Use original illustrative parameters and cite arXiv versions where those are the texts checked. The baseline NotesX commit is 2c5c305 with 274 index routes and four existing lecture PDFs. Leave those materials untouched.
 
 ## Chapter log
 
