@@ -87,3 +87,9 @@ test("03-sequential-voting-and-stopping", () => {
   close(r.fixed, 0.1509765625);
   close(m.stopping(0.5, 6).mean, 36);
 });
+
+test("04-multi-agent-debate", () => {
+  close(m.debate(0.6, 0.1, 2)[2], 0.676);
+  close(m.debate(0.3, 0, 10).at(-1), 0.3);
+  close(m.debate(0, 1, 1)[1], 1);
+});
