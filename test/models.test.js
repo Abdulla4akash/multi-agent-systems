@@ -172,3 +172,11 @@ test("14-value-of-information", () => {
   close(m.information(0.9, 0.8, 0).sample, 0);
   close(m.information(0.4, 1, 0).sample, 0.4);
 });
+
+test("15-second-opinions-under-deadlines", () => {
+  const r = m.timely(0.5, 0.4, 3);
+  close(r.utilisation, 0.6);
+  close(r.correct, 75 * (1 - Math.exp(-0.8)));
+  close(m.timely(1, 0.1, 0).correct, 0);
+  assert.throws(() => m.timely(1, 0.5, 3), RangeError);
+});
