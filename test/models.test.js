@@ -156,3 +156,10 @@ test("12-revision-and-conflicting-evidence", () => {
   close(m.timeline(0.8, 0.9, 0).excess, 0);
   close(m.timeline(0.95, 0.5, 1).exact[2], 0.5);
 });
+
+test("13-distributed-information-and-communication", () => {
+  close(m.delivery(4, 0.8, 1, 1), 0.512);
+  close(m.delivery(4, 0.8, 2, 1), 0.96 ** 3);
+  close(m.delivery(9, 0.8, 1, 0), 0.8);
+  close(m.delivery(2, 0.3, 3, 0), m.delivery(2, 0.3, 3, 1));
+});
