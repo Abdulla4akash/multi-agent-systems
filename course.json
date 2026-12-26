@@ -1,0 +1,115 @@
+{
+  "name": "Multi-Agent Systems",
+  "slug": "multi-agent-systems",
+  "origin": "https://notesx-sandy.vercel.app",
+  "lessons": [
+    {
+      "number": 1,
+      "topic": "Agents and Teams",
+      "part": "I. Teams and votes",
+      "status": "Upcoming"
+    },
+    {
+      "number": 2,
+      "topic": "Voting and Independent Errors",
+      "part": "I. Teams and votes",
+      "status": "Upcoming"
+    },
+    {
+      "number": 3,
+      "topic": "Sequential Voting and Stopping",
+      "part": "I. Teams and votes",
+      "status": "Upcoming"
+    },
+    {
+      "number": 4,
+      "topic": "Multi-Agent Debate",
+      "part": "II. Debate, criticism and verification",
+      "status": "Upcoming"
+    },
+    {
+      "number": 5,
+      "topic": "Conformity and Persuasion",
+      "part": "II. Debate, criticism and verification",
+      "status": "Upcoming"
+    },
+    {
+      "number": 6,
+      "topic": "Verification and Checked Proofs",
+      "part": "II. Debate, criticism and verification",
+      "status": "Upcoming"
+    },
+    {
+      "number": 7,
+      "topic": "Judges and Reviewers",
+      "part": "II. Debate, criticism and verification",
+      "status": "Upcoming"
+    },
+    {
+      "number": 8,
+      "topic": "Abstract Argumentation",
+      "part": "III. Argumentation",
+      "status": "Upcoming"
+    },
+    {
+      "number": 9,
+      "topic": "Quantitative Argumentation",
+      "part": "III. Argumentation",
+      "status": "Upcoming"
+    },
+    {
+      "number": 10,
+      "topic": "Combining Evidence",
+      "part": "IV. Evidence",
+      "status": "Upcoming"
+    },
+    {
+      "number": 11,
+      "topic": "Source Dependence and Provenance",
+      "part": "IV. Evidence",
+      "status": "Upcoming"
+    },
+    {
+      "number": 12,
+      "topic": "Revision and Conflicting Evidence",
+      "part": "IV. Evidence",
+      "status": "Upcoming"
+    },
+    {
+      "number": 13,
+      "topic": "Distributed Information and Communication",
+      "part": "V. Information, cost and time",
+      "status": "Upcoming"
+    },
+    {
+      "number": 14,
+      "topic": "Value of Information",
+      "part": "V. Information, cost and time",
+      "status": "Upcoming"
+    },
+    {
+      "number": 15,
+      "topic": "Second Opinions Under Deadlines",
+      "part": "V. Information, cost and time",
+      "status": "Upcoming"
+    },
+    {
+      "number": 16,
+      "topic": "Multi-Agent Reinforcement Learning",
+      "part": "VI. Learning, populations and evaluation",
+      "status": "Upcoming"
+    },
+    {
+      "number": 17,
+      "topic": "Opinion Dynamics and Simulated Populations",
+      "part": "VI. Learning, populations and evaluation",
+      "status": "Upcoming"
+    },
+    {
+      "number": 18,
+      "topic": "Evaluating Multi-Agent Systems",
+      "part": "VI. Learning, populations and evaluation",
+      "status": "Upcoming"
+    }
+  ]
+}

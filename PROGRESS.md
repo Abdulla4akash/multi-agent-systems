@@ -1,0 +1,12 @@
+# Multi-Agent Systems · Release record
+
+Local development only. The first topic without a slug in [course.json](course.json) is next. Read [AGENTS.md](AGENTS.md), the preceding note, [curriculum](CURRICULUM.md) and [style guide](STYLE_GUIDE.md). Finish the sequence in order, running figures, tests, chapter links, sync, verify, NotesX build and check:build for each. Commit each chapter in both repositories. Before publication run the complete checks in AGENTS including Chrome and route comparison. Release only the complete course using README. Verify live before marking published.
+
+## Decisions
+
+Use the existing shared chart and chapter components from the first lesson. Keep shared selectors and isolate saved state under notesx:mas. Register only the subject in NotesX. Keep future topics unlinked in the menu. Use original illustrative parameters and cite arXiv versions where those are the texts checked. The baseline NotesX commit is 2c5c305 with 274 index routes and four existing lecture PDFs. Leave those materials untouched.
+
+## Chapter log
+
+| Note | Course commit | NotesX commit | Decisions and source exceptions |
+| --- | --- | --- | --- |

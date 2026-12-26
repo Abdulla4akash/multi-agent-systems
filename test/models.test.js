@@ -1,0 +1,69 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import * as m from "../reader/models.js";
+import { renderChart } from "../reader/charts.js";
+import { labs } from "../reader/experiments.js";
+
+const close = (a, b, tolerance = 1e-8) => assert.ok(Math.abs(a - b) < tolerance, a + " differs from " + b);
+const text = name => readFileSync(new URL("../" + name, import.meta.url), "utf8");
+const { lessons } = JSON.parse(text("course.json"));
+
+for (const [number, lab] of Object.entries(labs)) {
+  test(number + " · default illustration matches source and example settings are valid", () => {
+    const slug = lessons[number - 1].slug;
+    const svg = renderChart(lab, lab.view(...lab.presets[0].slice(1)), 720, true);
+    assert.equal(text("figures/" + slug + ".svg").trim(), svg, "Run npm run figures");
+    const note = text("notes/" + slug + ".en.md");
+    assert.ok(note.includes("<!-- model:labs -->") && note.includes("../figures/" + slug + ".svg"));
+    for (const [, ...values] of lab.presets) {
+      assert.equal(values.length, lab.controls.length);
+      lab.controls.forEach(({ type, min, max, step }, j) => {
+        if (type) return;
+        const n = (values[j] - min) / step;
+        assert.ok(values[j] >= min && values[j] <= max);
+        close(n, Math.round(n));
+      });
+      const view = lab.view(...values);
+      for (const width of [246, 364, 692]) {
+        assert.doesNotMatch(renderChart(lab, view, width), /NaN|Infinity|undefined|<script/);
+      }
+      for (const p of view.panels.filter(p => p.lines)) {
+        for (const [x, y] of p.lines.flatMap(l => l.points)) {
+          assert.ok(x >= p.x[0] - 1e-8 && x <= p.x.at(-1) + 1e-8);
+          assert.ok(y >= p.y[0] - 1e-8 && y <= p.y.at(-1) + 1e-8);
+        }
+      }
+    }
+  });
+}
+
+test("all reachable control settings give finite readouts and stay inside the plotted domains", () => {
+  let total = 0;
+  for (const lab of Object.values(labs)) {
+    function visit(values) {
+      const control = lab.controls[values.length];
+      if (control) {
+        const { min, max, step, type } = control;
+        const count = type === "bits" ? 256 : type === "check" ? 2 : Math.round((max - min) / step) + 1;
+        for (let k = 0; k < count; k++) {
+          visit([...values, type ? k : Number((min + step * k).toFixed(6))]);
+        }
+        return;
+      }
+      total++;
+      const { stats, panels, note } = lab.view(...values);
+      assert.doesNotMatch(Object.values(stats).join(" ") + note, /NaN|Infinity|undefined/);
+      for (const p of panels) {
+        if (p.type === "bars") assert.ok(p.values.every(n => n >= -1 && n <= 2));
+        if (!p.lines) continue;
+        const inside = (x, y) => x >= p.x[0] - 1e-8 && x <= p.x.at(-1) + 1e-8 &&
+          y >= p.y[0] - 1e-8 && y <= p.y.at(-1) + 1e-8;
+        for (const series of p.lines) assert.ok(series.points.every(([x, y]) => inside(x, y)), lab.title + " " + values);
+        for (const marker of p.marks) assert.ok(inside(marker.x, marker.y), lab.title + " " + values);
+      }
+    }
+    visit([]);
+  }
+  console.log("Lessons 01–18 ·", total, "control combinations");
+});
