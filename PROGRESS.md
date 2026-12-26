@@ -11,3 +11,4 @@ Use the existing shared chart and chapter components from the first lesson. Keep
 | Note | Course commit | NotesX commit | Decisions and source exceptions |
 | --- | --- | --- | --- |
 | [01-agents-and-teams](notes/01-agents-and-teams.en.md) | eddd28a | ffad293 | Count directed deliveries and charge the prompt once per call. Use a free final selector. Baseline route inventory saved. No source gaps for this chapter. |
+| [02-voting-and-independent-errors](notes/02-voting-and-independent-errors.en.md) | 00f0990 | 5ce6e8a | Use a common-draw mixture and a counterexample for pairwise independence. Ladha (1992) metadata located, full text unconfirmed. Use Romaniega for the jury theorem and derive the covariance and dependence examples directly. |
