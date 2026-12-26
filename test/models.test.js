@@ -93,3 +93,9 @@ test("04-multi-agent-debate", () => {
   close(m.debate(0.3, 0, 10).at(-1), 0.3);
   close(m.debate(0, 1, 1)[1], 1);
 });
+
+test("05-conformity-and-persuasion", () => {
+  close(m.revision(0.8, 0.4, 0.15).final, 0.76);
+  close(m.revision(0.8, 0.4, 0.1).final, 0.8);
+  close(m.revision(1, 1, 1).final, 0);
+});
