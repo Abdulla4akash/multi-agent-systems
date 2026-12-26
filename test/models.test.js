@@ -132,3 +132,9 @@ test("09-quantitative-argumentation", () => {
   close(m.strength(0.7, 0.6, 0.5, 0.8).root, 0.7);
   close(m.strength(0.7, 0, 0, 1).root, 0);
 });
+
+test("10-combining-evidence", () => {
+  close(m.posterior(0.5, [0.6, 0.6, 0.9], [1, 1, 0]), 0.2);
+  close(m.posterior(0.3, [0.9, 0.9], [1, 0]), 0.3);
+  close(m.posterior(0.8, [0.5], [0]), 0.8);
+});
