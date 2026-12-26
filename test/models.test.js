@@ -200,3 +200,10 @@ test("17-opinion-dynamics-and-simulated-populations", () => {
   assert.equal(m.opinions(0, 1, 4).clusters, 5);
   for (const x of m.opinions(0.7, 1, 1).history[1]) close(x, 0.42);
 });
+
+test("18-evaluating-multi-agent-systems", () => {
+  assert.deepEqual(m.comparison(3, 10), { vote: 66, team: 62, delta: -4, low: -10, high: 2 });
+  close(m.comparison(5, 5).delta, 0);
+  close(m.comparison(9, 10).low, 2);
+  close(m.comparison(4, 0).high, -2);
+});
