@@ -148,3 +148,11 @@ test("11-source-dependence-and-provenance", () => {
   close(m.relays(0.8, 1, 0).exact, 16 / 17);
   close(m.relays(0.9, 0.5, 1).exact, 0.5);
 });
+
+test("12-revision-and-conflicting-evidence", () => {
+  const r = m.timeline(0.8, 0.9, 1);
+  close(r.exact[3], 0.1);
+  close(r.excess, 0.49);
+  close(m.timeline(0.8, 0.9, 0).excess, 0);
+  close(m.timeline(0.95, 0.5, 1).exact[2], 0.5);
+});
