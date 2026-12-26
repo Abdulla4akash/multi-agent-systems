@@ -108,3 +108,11 @@ test("06-verification-and-checked-proofs", () => {
   close(m.proofVote(0.65, 1, 1).yes, 1);
   close(m.proofVote(0.65, 0.5, 0.5).no, 0.35);
 });
+
+test("07-judges-and-reviewers", () => {
+  const r = m.judge(0.1, 0.9, 0.95);
+  close(r.precision, 2 / 3);
+  close(r.missed, 0.01);
+  close(r.falseAlarm, 0.045);
+  close(m.judge(0.01, 1, 1).precision, 1);
+});
