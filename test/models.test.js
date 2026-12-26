@@ -180,3 +180,12 @@ test("15-second-opinions-under-deadlines", () => {
   close(m.timely(1, 0.1, 0).correct, 0);
   assert.throws(() => m.timely(1, 0.5, 3), RangeError);
 });
+
+test("16-multi-agent-reinforcement-learning", () => {
+  const h = m.coordinate(0.7, 0.6, 1);
+  close(h[1][1], 0.618);
+  assert.ok(h.at(-1).every(p => p > 0.99));
+  assert.ok(m.coordinate(0.7, 0.6, 3).at(-1).every(p => p < 0.01));
+  close(m.coordinate(0.6, 0.6, 1).at(-1)[0], 0.6);
+  assert.deepEqual(m.coordinate(0, 1, 2).at(-1), [0, 1]);
+});
