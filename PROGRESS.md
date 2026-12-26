@@ -12,3 +12,4 @@ Use the existing shared chart and chapter components from the first lesson. Keep
 | --- | --- | --- | --- |
 | [01-agents-and-teams](notes/01-agents-and-teams.en.md) | eddd28a | ffad293 | Count directed deliveries and charge the prompt once per call. Use a free final selector. Baseline route inventory saved. No source gaps for this chapter. |
 | [02-voting-and-independent-errors](notes/02-voting-and-independent-errors.en.md) | 00f0990 | 5ce6e8a | Use a common-draw mixture and a counterexample for pairwise independence. Ladha (1992) metadata located, full text unconfirmed. Use Romaniega for the jury theorem and derive the covariance and dependence examples directly. |
+| [03-sequential-voting-and-stopping](notes/03-sequential-voting-and-stopping.en.md) | 9c7268f | 59e2788 | Match expected cost by randomising between adjacent odd panels before sampling. Wald (1945) full text unavailable. Use Fischer and Ramdas on SPRT and derive the exact lattice results. |
