@@ -116,3 +116,10 @@ test("07-judges-and-reviewers", () => {
   close(r.falseAlarm, 0.045);
   close(m.judge(0.01, 1, 1).precision, 1);
 });
+
+test("08-abstract-argumentation", () => {
+  assert.deepEqual(m.grounded(1, 1, 0, 1, 1).accepted, ["A", "C"]);
+  assert.deepEqual(m.grounded(1, 1, 1, 1, 1).accepted, ["A", "C", "E"]);
+  assert.deepEqual(m.grounded(0, 0, 0, 0, 0).accepted, [..."ABCDE"]);
+  assert.deepEqual(m.grounded(0, 1, 1, 1, 1).accepted, ["A", "B"]);
+});
