@@ -123,3 +123,12 @@ test("08-abstract-argumentation", () => {
   assert.deepEqual(m.grounded(0, 0, 0, 0, 0).accepted, [..."ABCDE"]);
   assert.deepEqual(m.grounded(0, 1, 1, 1, 1).accepted, ["A", "B"]);
 });
+
+test("09-quantitative-argumentation", () => {
+  const r = m.strength(0.5, 0.6, 0.5, 0.4);
+  close(r.root, 0.7);
+  close(r.quadratic, 0.5 + 0.245 / 1.49);
+  [0.15, 0.1, -0.2].forEach((v, i) => close(r.contributions[i], v));
+  close(m.strength(0.7, 0.6, 0.5, 0.8).root, 0.7);
+  close(m.strength(0.7, 0, 0, 1).root, 0);
+});
