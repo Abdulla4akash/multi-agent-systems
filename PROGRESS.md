@@ -1,6 +1,6 @@
 # Multi-Agent Systems · Release record
 
-**Complete locally on 26 December 2026. All 18 lessons await push and deployment from the Mac.** The tested course source is `3ef5d1f` and the matching NotesX commit is `d6ce2be`. The chapter log records the original lesson commits. The final source commit also includes citation and example refinements, two regenerated figures and the browser checks. No repository creation, push, deployment or live check took place on this server.
+**Published on 26 December 2026.** All 18 lessons are live at [notesx-sandy.vercel.app/multi-agent-systems](https://notesx-sandy.vercel.app/multi-agent-systems/). Course `65d0573` and NotesX `d6ce2be` were pushed from the Mac after the tests, sync check, production build and `check:build` passed there. The Vercel production deployment reached Ready, the course index and sampled lessons returned 200, and `check:build -- --live` passed (18 lessons, 330 expressions, 90 answers, 24 assets). A visual check of the live site in Google Chrome is still open. The text below records the state before release. The tested course source is `3ef5d1f` and the matching NotesX commit is `d6ce2be`. The chapter log records the original lesson commits. The final source commit also includes citation and example refinements, two regenerated figures and the browser checks. No repository creation, push, deployment or live check took place on this server.
 
 ## Next step on the Mac
 
