@@ -99,3 +99,12 @@ test("05-conformity-and-persuasion", () => {
   close(m.revision(0.8, 0.4, 0.1).final, 0.8);
   close(m.revision(1, 1, 1).final, 0);
 });
+
+test("06-verification-and-checked-proofs", () => {
+  const r = m.proofVote(0.75, 0.9, 0.8);
+  close(r.pass, 0.275);
+  close(r.yes, 8 / 11);
+  close(r.no, 2 / 29);
+  close(m.proofVote(0.65, 1, 1).yes, 1);
+  close(m.proofVote(0.65, 0.5, 0.5).no, 0.35);
+});
