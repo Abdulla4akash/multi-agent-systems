@@ -10,3 +10,4 @@ Use the existing shared chart and chapter components from the first lesson. Keep
 
 | Note | Course commit | NotesX commit | Decisions and source exceptions |
 | --- | --- | --- | --- |
+| [01-agents-and-teams](notes/01-agents-and-teams.en.md) | eddd28a | ffad293 | Count directed deliveries and charge the prompt once per call. Use a free final selector. Baseline route inventory saved. No source gaps for this chapter. |
