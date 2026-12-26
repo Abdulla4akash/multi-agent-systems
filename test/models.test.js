@@ -79,3 +79,11 @@ test("02-voting-and-independent-errors", () => {
   close(m.majority(51, 0.6, 1), 0.6);
   close(m.majority(5, 0.6), 0.68256);
 });
+
+test("03-sequential-voting-and-stopping", () => {
+  const r = m.stopping(0.75, 2);
+  close(r.mean, 3.2);
+  close(r.error, 0.1);
+  close(r.fixed, 0.1509765625);
+  close(m.stopping(0.5, 6).mean, 36);
+});
